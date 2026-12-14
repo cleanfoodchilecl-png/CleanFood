@@ -205,6 +205,19 @@ body.navab .navfondo{display:block;position:fixed;inset:0;background:rgba(20,38,
 .pie .dos{display:flex;gap:18px;justify-content:center;align-items:center;margin-bottom:6px}.pie .dos img{margin:0;height:30px;opacity:.85}
 .marcab{background:#fff;border:1px solid var(--b);border-radius:14px;padding:10px;margin-bottom:10px;text-align:center;box-shadow:var(--sh)}.marcab img{height:44px}
 .pos{display:grid;grid-template-columns:1fr 360px;gap:14px;align-items:start}.pos-r{position:sticky;top:76px;margin:0}.pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.pos-p{background:#fff;border:1px solid var(--b);border-radius:14px;padding:12px 10px;text-align:left;cursor:pointer;min-height:78px;display:flex;flex-direction:column;justify-content:space-between;font:inherit;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.04)}.pos-p:active{transform:scale(.97);background:var(--v2)}.pos-p b{font-size:13.5px;line-height:1.25}.pos-p span{color:var(--v);font-weight:700;margin-top:6px}@media(max-width:860px){.pos{grid-template-columns:1fr}.pos-r{position:static}}
+
+/* tutorial guiado */
+#tour{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:10px;pointer-events:none}
+.tour-card{pointer-events:auto;width:100%;max-width:560px;background:#10331c;color:#fff;border-radius:20px;padding:14px 16px 12px;box-shadow:0 10px 40px rgba(0,0,0,.45);animation:entra .25s}
+.tour-card h4{margin:6px 0 6px;font-size:18px;color:#f2c14e}.tour-cap{font-size:12px;opacity:.75;text-transform:uppercase;letter-spacing:.04em}
+.tour-x{font-size:14.5px;line-height:1.45;max-height:34vh;overflow-y:auto}.tour-x b{color:#c8e67a}
+.tour-pg,.tour-tm{height:4px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden;margin-top:6px}.tour-pg i,.tour-tm i{display:block;height:100%;background:#9bc21c;width:0}.tour-tm i{background:#f2c14e;transition:width .15s linear}
+.tour-ctl{display:flex;gap:6px;justify-content:space-between;margin-top:10px}.tour-ctl button{flex:1;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:17px;padding:9px 0;cursor:pointer}.tour-ctl button.pp{background:#9bc21c;color:#10331c;font-weight:700}.tour-ctl button:disabled{opacity:.35}
+.tour-seguir{margin-top:8px}
+body.en-tour main{padding-bottom:50vh}
+.tour-foco{outline:4px solid #9bc21c!important;outline-offset:3px;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,30,15,.35)!important;position:relative;z-index:25}
+body.en-tour.navab .nav{z-index:59}
+.tour-aviso{cursor:pointer;background:#eef7e0;border-color:#9bc21c}
 </style>
 </head>
 <body>
@@ -306,7 +319,7 @@ function menuGrupos(u, f, todo) { // todo = catálogo completo para armar perfil
     { g: 'Inocuidad y prevención', it: [['⏱️', 'Vida útil y rotulado', 'ir(vidaUtilVista)', 'vidaUtilVista'], ['📚', 'Biblioteca', 'ir(bibliotecaVista)', 'bibliotecaVista']].concat(u.rol === 'chofer' ? [['🚐', 'Vehículos', 'ir(vehiculosVista)', 'vehiculosVista']] : []).concat(f.map(x => [x.icono, x.titulo, `ir(formulario,'${x.id}')`, 'form:' + x.id])) },
     A ? { g: 'Administración', it: [['📊', 'Resumen del día', 'ir(resumenVista)', 'resumenVista'], ['🍽️', 'Raciones del mes y PAE', 'ir(racionesVista)', 'racionesVista'], ['🗂️', 'Registros', 'ir(registrosVista)', 'registrosVista'], ['📒', 'Movimientos', 'ir(movimientosVista)', 'movimientosVista'], ['🧾', 'Recepciones', 'ir(recepcionesVista)', 'recepcionesVista'], ['📑', 'Permisos y cursos', 'ir(documentosVista)', 'documentosVista'], ['🚐', 'Vehículos', 'ir(vehiculosVista)', 'vehiculosVista'], ['👥', 'Usuarios y trabajadores', 'ir(trabajadoresVista)', 'trabajadoresVista'], ['🛡️', 'Perfiles y permisos', 'ir(perfilesVista)', 'perfilesVista'], ['⚙️', 'Configuración', 'ir(configVista)', 'configVista'], ['📗', 'Abrir planilla', 'abrirPlanilla()', '']] } : null,
     A ? { g: 'Ventas y clientes', it: [['👥', 'Clientes e ingresos', 'ir(clientesVista)', 'clientesVista'], ['🧾', 'Cotizaciones', 'ir(cotizacionesVista)', 'cotizacionesVista'], ['📈', 'Precios de proveedores', 'ir(preciosVista)', 'preciosVista'], ['📊', 'Ventas Take a Food', 'ir(ventasCajaVista)', 'ventasCajaVista'], ['💹', 'Resultado del mes', 'ir(resultadoVista)', 'resultadoVista']] } : null,
-    { g: 'Mi cuenta', it: [['👤', 'Mi perfil', 'ir(perfil)', 'perfil'], ['💵', 'Caja chica', 'ir(cajaVista)', 'cajaVista']] }
+    { g: 'Mi cuenta', it: [['👤', 'Mi perfil', 'ir(perfil)', 'perfil'], ['💵', 'Caja chica', 'ir(cajaVista)', 'cajaVista'], ['🎓', 'Tutorial guiado', 'tutorial()', '']] }
   ].filter(Boolean);
 }
 const SIEMPRE = ['inicio', 'perfil', ''];
@@ -412,6 +425,7 @@ function inicio() {
   let html = `<div class="hero"><div class="hero-foto"></div><small>${h(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</small><b>Hola, ${h(u.nombre.split(' ')[0])} 👋</b><small>${h(u.cargo || ROLES[u.rol] || '')}${u.servicio ? ' · ' + h(u.servicio) : ''}</small>
     <div class="chips">${esBodega() && st.length ? `<button class="hc" onclick="FS.est='Alertas (todas)';ir(stockVista)">📦 ${alertas} alertas de stock</button>` : ''}${esBodega() && vencen ? `<button class="hc" onclick="FS.est='Vence pronto';ir(stockVista)">⏰ ${vencen} por vencer</button>` : ''}${encHoy().length ? `<button class="hc" onclick="CAL.sel=hoyISO();ir(calendarioVista)">📅 ${encHoy().length} encargo${encHoy().length > 1 ? 's' : ''} hoy</button>` : ''}${tareasDe(hoyISO()).length ? `<button class="hc" onclick="CAL.sel=hoyISO();ir(calendarioVista)">🗂️ ${tareasDe(hoyISO()).length} tarea${tareasDe(hoyISO()).length > 1 ? 's' : ''} clave hoy</button>` : ''}${esBodega() && pedirHoy().length ? `<button class="hc" onclick="ir(proveedoresVista)">📞 Hoy se pide a ${h(pedirHoy().join(', '))}</button>` : ''}</div></div>`;
   if (docsMal.length) html += `<div class="aviso">${docsMal.map(d => `⏰ <b>${h(d.tipo)}</b>: ${d.dv < 0 ? 'vencido el ' : 'vence el '}${fFecha(d.venc)}`).join('<br>')}</div>`;
+  { const tp = ls.get('tour_pos', 0), tv = ls.get('tour_visto', false); if (!tv || tp > 0) html += `<div class="aviso tour-aviso" onclick="tutorial()">🎓 <b>${tp > 0 ? 'Sigue tu tutorial guiado' : '¿Primera vez? Mira el tutorial guiado'}</b><br><small>${tp > 0 ? 'Quedaste en el paso ' + (tp + 1) + '. Toca para seguir.' : 'Recorre cada pantalla con explicación y voz. Puedes pausarlo y seguir después.'}</small></div>`; }
   html += avisosVidaUtil(); html += avisoVehiculos(); html += avisoJueves(); html += avisoStock();
   if (esAdmin()) { const pc = (S.caja || []).filter(x => x.est === 'Por rendir' && x.tipo === 'Gasto'); if (pc.length) html += `<div class="aviso" style="cursor:pointer" onclick="ir(cajaVista)">💵 <b>${pc.length} gasto(s) de caja chica por rendir</b> (${peso(pc.reduce((a, x) => a + x.monto, 0))}). <u>Revisar ›</u></div>`; }
   if (esBodega()) html += '<div id="alerta_compras"></div>';
@@ -3802,7 +3816,189 @@ async function guardarConfig() {
 
 /* ═════════════════════ Arranque ═════════════════════ */
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+/* ═════════════════════ 🎓 Tutorial guiado (corre solo, como un video) ═════════════════════ */
+const TOUR_PASOS = [
+  // ── Bienvenida ──
+  { c: 'Bienvenida', p: 'inicio', t: '👋 Bienvenido al tutorial de Clean Food', x: 'Este tutorial recorre **todas las pantallas** que puedes usar con tu usuario y te explica para qué sirve cada una y cómo se usa.\n\nCorre solo, como un video: cambia de pantalla y marca en verde la parte de la que habla. Abajo tienes los controles: **⏯ pausa**, **◀ ▶** para retroceder o adelantar, **🔊** para activar o silenciar la voz y **📑 Capítulos** para saltar a una sección.\n\nSi sales, la app recuerda dónde quedaste y la próxima vez te ofrece **seguir desde ahí**.' },
+  { c: 'Bienvenida', p: 'inicio', sel: 'main', t: '🏠 Inicio', x: 'Es lo primero que ves al entrar. Arriba aparecen los **avisos importantes del día**: productos que se están agotando, cosas por vencer, carne lista para cocinar, vehículos con documentos por vencer y formularios que te faltan.\n\nMás abajo están los **accesos rápidos** a lo que más usas, ordenados por área. Toca cualquiera para entrar directo.' },
+  { c: 'Bienvenida', p: 'inicio', sel: 'header', t: '🔝 La barra de arriba', x: 'Está en todas las pantallas:\n• **☰** abre el menú con todas las secciones.\n• **←** vuelve a la pantalla anterior.\n• **⌂** te lleva al Inicio.\n\nSi te quedas sin internet, lo que guardes queda **pendiente** y aparece una franja amarilla. Se envía solo cuando vuelve la señal; no hay que repetir nada.' },
+  { c: 'Bienvenida', p: 'inicio', sel: '.nav', acc: () => document.body.classList.add('navab'), t: '☰ El menú', x: 'El menú está ordenado en **grupos**: Bodega y stock, Encargos y agenda, Cocina y servicio, Inocuidad y prevención, Administración, Ventas y clientes, y Mi cuenta.\n\nToca el nombre del grupo para abrirlo o cerrarlo. Solo ves las pantallas que tu perfil tiene permitidas. Ahora vamos a recorrerlas una por una.' },
+
+  // ── Bodega y stock ──
+  { c: 'Bodega y stock', p: 'stockVista', sel: 'main', t: '📦 Stock en línea', x: 'Muestra **cuánto hay de cada producto** en cada bodega, en tiempo real. Cada recepción suma y cada salida, despacho o venta resta automáticamente.\n\nUsa el **buscador** y los filtros por categoría. Los colores te avisan: **rojo** = bajo el mínimo o sin stock, **amarillo** = cerca del mínimo. También se ven los lotes por vencer.' },
+  { c: 'Bodega y stock', p: 'stockVista', sel: '.barra', t: '📦 Botones del stock', x: '**↻ Actualizar** trae los datos más nuevos (por si otra persona movió stock).\n**📤 Salida** te lleva directo a registrar un retiro de bodega.' },
+  { c: 'Bodega y stock', p: 'recepcion', sel: 'main', t: '📥 Recepción de mercadería · paso 1', x: 'Aquí se ingresa **todo lo que llega** de los proveedores.\n\nPrimero se hace el **checklist del camión** (temperatura, limpieza) y se toca **Comenzar recepción**.\n\nLuego puedes **📷 sacar foto a la factura** o **📄 subir el XML**: la app lee el proveedor, el folio y los productos sola. Si no lee algo, lo completas a mano.' },
+  { c: 'Bodega y stock', p: 'recepcion', sel: 'main', t: '📥 Recepción · documento y productos', x: 'En **1. Documento** van la bodega que recibe, el proveedor, el RUT, el tipo de documento, el folio y la fecha.\n\nEn **2. Productos** revisa cada línea: cantidad, unidad y precio. Si el producto viene por caja o lata (como el atún), la app lo **convierte a kilos** con el formato guardado en Productos.\n\nLas **harinas** llevan la casilla de 12 % y el **combustible** muestra un campo para su impuesto específico.' },
+  { c: 'Bodega y stock', p: 'recepcion', sel: 'main', t: '📥 Recepción · checklist y guardar', x: 'En **3. Checklist de los productos** marcas si llegó todo bien: temperaturas (refrigerado 0 a 5 °C, congelado −18 °C), envases sanos, rotulación y vencimiento. Si algo **no cumple**, anótalo en Observaciones: llega una alerta por correo.\n\nAl final toca **Ingresar a bodega**: el stock se suma y la factura queda guardada en Recepciones.' },
+  { c: 'Bodega y stock', p: 'salida', sel: 'main', t: '📤 Salida de bodega', x: 'Registra **todo lo que sale** de bodega que no es un despacho del plan: uso en cocina, traspaso a Take a Food, merma, devolución.\n\n1. Elige **Hacia** dónde va y el **Motivo**.\n2. Agrega los productos con **+ Agregar producto** y la cantidad.\n3. Si tienes la lista en Excel, usa **📥 Cargar desde Excel**.\n4. Guarda: el stock se descuenta al tiro.' },
+  { c: 'Bodega y stock', p: 'despachoVista', sel: 'main', t: '🚚 Despacho a servicios', x: 'Calcula **qué sacar de bodega para cada internado o servicio**, según el plan de raciones y las minutas.\n\nElige la semana o el día. La pestaña **General** muestra el total y hay **una pestaña por cada internado** con lo que le toca. Los productos tienen **color por categoría** (carnes, verduras, abarrotes) y se incluyen los **envases y potes** según la minuta (Canela no lleva).\n\nCon **🖨️ Imprimir** sale la hoja para bodega, con una columna “Salió real” y firmas. Al confirmar, se descuenta el stock.' },
+  { c: 'Bodega y stock', p: 'inventario', sel: 'main', t: '🧮 Inventario físico', x: 'Para **contar lo que hay de verdad** y corregir el stock del sistema.\n\n1. **📄 Descarga la planilla para contar** (o cuenta directo en la pantalla).\n2. Escribe la cantidad contada de cada producto.\n3. Si contaste en Excel, súbelo con **📥 Cargar stock desde Excel**.\n4. Toca **Guardar conteo**.\n\nLa diferencia entre lo contado y lo del sistema queda registrada como ajuste. Aquí también se carga el stock de **envases y potes**.' },
+  { c: 'Bodega y stock', p: 'minimosVista', sel: 'main', t: '📉 Mínimos de stock', x: 'Define **cuándo hay que pedir** cada producto.\n\nPara cada uno pones **lo que se usa al día** y los **días que demora en llegar el pedido**. Con los **días de cobertura** que elijas, la app calcula el mínimo sugerido.\n\nMarca los productos (o usa **Marcar todos**) y toca **Guardar mínimos marcados**. Desde ahí, cuando el stock baje del mínimo, sale la **alarma para reponer**.' },
+  { c: 'Bodega y stock', p: 'comprasVista', sel: 'main', t: '🛒 Compras de la semana', x: 'Junta lo que **se necesita** según la minuta y las raciones, le resta **lo que ya hay** en stock y te dice **qué comprar**.\n\n• **🔀 Cruce 4 semanas** muestra el mes completo.\n• **Comprar de más** agrega un margen de seguridad.\n• Para **Verduras y frutas** eliges si se pide **1 vez** o **2 veces** a la semana (lun–mié y jue–dom).\n• **📋 Lista de compra** y **🥬 Pedido de verduras** arman el pedido listo para mandar por WhatsApp o en planilla.' },
+  { c: 'Bodega y stock', p: 'proveedoresVista', sel: 'main', t: '🚚 Proveedores y pedidos', x: 'La lista de **proveedores** con su RUT, contacto, qué productos vende y los días que entrega.\n\nCon **+ Nuevo proveedor** agregas uno y con **✏️ Editar** cambias sus datos. Desde aquí también se arman y envían los **pedidos** a cada proveedor.' },
+  { c: 'Bodega y stock', p: 'productosVista', sel: 'main', t: '🏷️ Productos', x: 'El **catálogo** de todo lo que se guarda en bodega. Toca un producto para editarlo o **+ Nuevo producto** para crearlo.\n\nCada producto tiene categoría, **unidad de bodega** (kg, unidad, litro, lata…), bodega y stock mínimo.\n\nEn **📦 Formato y 🔪 ficha de corte**:\n• **Contenido / drenado por unidad**: por ejemplo, una lata de atún de 170 g rinde 120 g drenados.\n• **Corte en mm, gramos por lámina y láminas por porción**: para el jamón y el queso en la cortadora.' },
+  { c: 'Bodega y stock', p: 'abastVista', sel: 'main', t: '🧺 Raciones y abastecimiento', x: 'El corazón del cálculo: **cuántos platos** se sirven por día, servicio e internado y **cuánto de cada ingrediente** hace falta.\n\nArriba eliges la **minuta** (Canela, Illapel, Menú particulares) y la semana. **Aquí se anota el número de platos por internado** cuando llega.' },
+  { c: 'Bodega y stock', p: 'abastVista', sel: '.tabs', t: '🧺 Pestañas de abastecimiento', x: '• **Total de la semana**: lo que se necesita sumando todos los días.\n• **Por día y servicio**: el detalle de desayuno, almuerzo, once y cena de cada día.\n• **📥 Subir Excel de factores**: si los factores vienen en planilla, la subes y se cargan solos.\n\nAbajo: **📲 WhatsApp** y **📄 Planilla** para compartir, **📤 Preparar salida** para pasarlo a Salida de bodega y **Guardar excedentes** para lo que sobró.' },
+
+  // ── Encargos y agenda ──
+  { c: 'Encargos y agenda', p: 'calendarioVista', sel: 'main', t: '📅 Calendario de encargos', x: 'Un calendario con **todo lo que hay que hacer o recordar**: encargos, entregas, pedidos de clientes.\n\nToca un día para ver lo que tiene y **➕ Nuevo encargo** para agregar uno.\n\nTambién aparecen **solas** las alertas: productos por vencer, carne lista para cocinar y documentos de vehículos. Al abrir una alerta puedes marcarla como **Usado** o **Botado**.' },
+  { c: 'Encargos y agenda', p: 'rutinaVista', sel: 'main', t: '🕒 Rutina del día', x: 'La **lista de tareas fijas** de tu cargo para hoy (abrir, revisar temperaturas, limpiar, etc.).\n\nVe marcando cada tarea cuando la hagas. Administración ve quién cumplió y quién no en el Resumen del día.' },
+
+  // ── Cocina y servicio ──
+  { c: 'Cocina y servicio', p: 'cajaTAFVista', sel: 'main', t: '🧾 Caja Take a Food', x: 'La caja del local. Al empezar el turno se **abre la caja** con el efectivo inicial.\n\nPara vender: **toca los platos** (se suman a la venta), elige el tipo (**Mostrador, Para llevar, Delivery o Mesa**), agrega descuento o nota si hace falta, elige el **medio de pago** y cobra.\n\nCada venta **descuenta de bodega** los ingredientes según el gramaje del plato. Arriba avisa lo que **se está agotando**.' },
+  { c: 'Cocina y servicio', p: 'cajaTAFVista', sel: '.barra', t: '🧾 Cierre de caja', x: '**📊 Reportes** muestra lo vendido en el turno.\n\n**🔒 Cerrar caja (arqueo)**: al final del turno cuentas el efectivo, la app lo compara con lo que debería haber y registra la diferencia. El cierre queda guardado en Ventas Take a Food › Cajas y arqueos.' },
+  { c: 'Cocina y servicio', p: 'transformarVista', sel: 'main', t: '🔥 Take a Food: crudo → listo', x: 'Para registrar cuando un producto **crudo se convierte en preparado** (por ejemplo, pollo crudo → pollo cocido desmenuzado).\n\n1. Elige el **producto crudo** y la **cantidad usada** (baja del stock).\n2. Elige el **producto listo** que se obtiene (o créalo con **+ Crear producto listo**) y la **cantidad obtenida** (sube al stock).\n3. Pon su **vida útil**: la app genera el rótulo y avisa antes de que venza.\n4. Toca **Registrar producción**. Así se ve el rendimiento real.' },
+  { c: 'Cocina y servicio', p: 'menuVista', sel: 'main', t: '📖 Minutas / menú de hoy', x: 'Muestra **qué se cocina hoy** en cada minuta y servicio, según el ciclo de 4 semanas. Sirve para que cocina sepa qué preparar sin buscar la planilla.' },
+  { c: 'Cocina y servicio', p: 'ventasVista', sel: 'main', t: '🥡 Ventas y merma Take a Food', x: 'Un registro diario rápido: **cuántos platos se vendieron** de cada tipo, la **merma** (lo que se botó) y las **pérdidas**.\n\nElige la fecha, completa las cantidades (con **+ Otro plato** si falta uno) y toca **Guardar el día**. Abajo se comparan las **últimas 4 semanas**.' },
+  { c: 'Cocina y servicio', p: 'recetarioVista', sel: 'main', t: '👩‍🍳 Recetario', x: 'Todas las **recetas** con sus ingredientes y **gramajes por porción**. Busca una y tócala para ver la preparación paso a paso.\n\nSi cambias la cantidad de porciones, los ingredientes se recalculan solos.' },
+  { c: 'Cocina y servicio', p: 'produccionVista', sel: 'main', t: '🧮 Producción del día', x: 'Arma la **orden de producción** de la cocina:\n\n1. **Cargar el menú del día** (o agregar platos a mano).\n2. La app **suma todos los ingredientes** y muestra qué productos de bodega vas a ocupar.\n3. Comparte con **📲 WhatsApp**, **🖨️ Imprimir** (resumen, ingredientes y recetas) o **📄 Planilla**.' },
+
+  // ── Inocuidad y prevención ──
+  { c: 'Inocuidad y prevención', p: 'vidaUtilVista', sel: 'main', t: '⏱️ Vida útil y rotulado', x: 'Cada vez que **abres, preparas, descongelas o porcionas** algo, se registra aquí con **+ Registrar producto**: la app calcula hasta cuándo dura y arma el **rótulo**.\n\nLos estados: **Vigente**, **Por vencer** y **Caducado**. Filtra con **Todos / Usado / Botado** y marca cada uno cuando se use o se bote.' },
+  { c: 'Inocuidad y prevención', p: 'vidaUtilVista', sel: 'main', t: '🧊 Descongelar carne o pollo', x: 'Con **🧊 Descongelar carne o pollo** registras cuando sacas carne del congelador. Demora **48 horas** en refrigeración: si sale el lunes, está lista el miércoles.\n\nCuando se cumplen las 48 horas suena una **alarma**, aparece el aviso verde **“Lista para cocinar”** en Inicio y en el calendario, y llega un correo.' },
+  { c: 'Inocuidad y prevención', p: 'bibliotecaVista', acc: () => { BIB.tab = 'proc'; bibliotecaVista(false); }, sel: '.tabs', t: '📚 Biblioteca · Procedimientos', x: 'La pestaña **📋 Procedimientos** tiene los pasos de **limpieza de cocina y cámaras**, lavado de manos, descongelado, recepción y uso de la cortadora.\n\nToca uno para leerlo e **🖨️ imprimirlo** para pegarlo en la pared. Administración puede editarlos o agregar otros con PDF o foto.' },
+  { c: 'Inocuidad y prevención', p: 'bibliotecaVista', acc: () => { BIB.tab = 'corte'; bibliotecaVista(false); }, sel: 'main', t: '📚 Biblioteca · Fichas de corte', x: 'La pestaña **🔪 Fichas de corte** muestra cómo ajustar la **cortadora** para cada producto: **grosor en mm**, **gramos por lámina** y **láminas por porción**.\n\nSe imprimen para dejarlas junto a la máquina. Así todos cortan igual y no hay merma. Pesa la primera lámina y ajusta si no calza.' },
+  { c: 'Inocuidad y prevención', p: 'bibliotecaVista', acc: () => { BIB.tab = 'forms'; bibliotecaVista(false); }, sel: 'main', t: '📚 Biblioteca · Formularios', x: 'La pestaña **📝 Formularios** reúne todos los registros de la app. Cada uno se puede **Llenar** en el celular o **🖨️ imprimir en blanco** para tenerlo en papel.' },
+  { c: 'Inocuidad y prevención', p: 'vehiculosVista', sel: 'main', t: '🚐 Vehículos', x: 'Cada vehículo con su **patente, responsable** y fechas de **revisión técnica, permiso de circulación, SOAP y mantención** (por fecha o por kilómetros).\n\nLos colores avisan lo **vigente, por vencer o vencido**, y salen alertas en Inicio y por correo. Con **🚐 Hacer checklist** el chofer revisa el vehículo antes de salir y anota el kilometraje.' },
+  { c: 'Inocuidad y prevención', p: () => (S.forms || []).some(f => f.id === 'limpieza') ? 'formulario:limpieza' : 'inicio', sel: 'main', t: '📝 Formularios de inocuidad', x: 'En el menú, bajo Inocuidad y prevención, están los **formularios**: limpieza y sanitización, temperaturas, apertura y cierre, control semanal de **gas**, manipuladores, charlas, incidentes y más.\n\nSe llenan tocando **Sí / No**, escribiendo valores y sacando **fotos**. Si algo sale mal (por ejemplo, gas bajo o una temperatura fuera de rango), llega una **alerta por correo** a administración. Algunos son **diarios** y otros **semanales**: la app te recuerda los que faltan.' },
+
+  // ── Administración ──
+  { c: 'Administración', p: 'resumenVista', sel: 'main', t: '📊 Resumen del día', x: 'La foto del día para administración: **permisos y cursos por vencer**, **cumplimiento de cada trabajador** (qué formularios y rutinas hizo), los **registros** y las **recepciones** de hoy.' },
+  { c: 'Administración', p: 'racionesVista', sel: 'main', t: '🍽️ Raciones del mes y PAE', x: 'Las **raciones servidas** en el mes por servicio y la **planilla PAE de Canela**, lista para descargar (**📄 Planilla PAE Canela**) o abrir en Google Sheets.' },
+  { c: 'Administración', p: 'registrosVista', sel: 'main', t: '🗂️ Registros', x: 'Todos los **formularios llenados**, con fecha, quién lo hizo y el detalle. Usa **Buscar** y marca **Solo con observaciones** para ver solo los que tuvieron problemas.' },
+  { c: 'Administración', p: 'movimientosVista', sel: 'main', t: '📒 Movimientos', x: 'El historial de **cada entrada y salida de stock**: recepciones, salidas, despachos, ventas, ajustes de inventario. Sirve para revisar de dónde salió una diferencia.' },
+  { c: 'Administración', p: 'recepcionesVista', sel: 'main', t: '🧾 Recepciones', x: 'Todas las **facturas recibidas** con su proveedor, folio, monto e impuestos, y la foto o el XML. Búscalas por proveedor o folio.' },
+  { c: 'Administración', p: 'documentosVista', sel: 'main', t: '📑 Permisos y cursos', x: 'Los **documentos con vencimiento**: resolución sanitaria, permisos, certificados de manipulador, cursos del personal.\n\nCon **+ Agregar documento o curso** subes el archivo y su fecha de vencimiento. La app **avisa antes** de que venza.' },
+  { c: 'Administración', p: 'trabajadoresVista', sel: 'main', t: '👥 Usuarios y trabajadores', x: 'Aquí se crean los **usuarios** con **+ Agregar usuario**: nombre, RUT, **cargo o rol** (administración, bodega, cocina, atención o chofer), **PIN de entrada** y perfil.\n\nTambién se desactiva a quien ya no trabaja, sin borrar sus registros.' },
+  { c: 'Administración', p: 'perfilesVista', sel: 'main', t: '🛡️ Perfiles y permisos', x: 'Un **perfil** decide **qué pantallas y formularios ve** cada persona. Por ejemplo, el perfil **Take a Food (local)** ve la caja, crudo → listo, stock, vida útil y biblioteca.\n\nCrea o edita un perfil marcando las pantallas, y asígnalo a los usuarios.' },
+  { c: 'Administración', p: 'configVista', sel: 'main', t: '⚙️ Configuración', x: 'Los datos generales del sistema: **correo de alertas**, bodegas, servicios e internados, envases por ración, vehículos y otros ajustes.\n\nCambia lo necesario y toca **Guardar**. **📗 Abrir planilla** (en el menú) abre la hoja de Google donde se guarda todo.' },
+
+  // ── Ventas y clientes ──
+  { c: 'Ventas y clientes', p: 'clientesVista', sel: 'main', t: '👥 Clientes e ingresos', x: 'Los **clientes** (empresas, colegios, particulares) y lo que **ha ingresado** de cada uno: facturas, pagos y lo que está pendiente.' },
+  { c: 'Ventas y clientes', p: 'cotizacionesVista', sel: 'main', t: '🧾 Cotizaciones', x: 'Para armar **cotizaciones** a clientes con los servicios, cantidades y precios, y enviarlas en PDF. Quedan guardadas para ver cuáles se aceptaron.' },
+  { c: 'Ventas y clientes', p: 'preciosVista', sel: 'main', t: '📈 Precios de proveedores', x: 'Compara el **precio de cada producto** según el proveedor y cómo ha **subido o bajado** en el tiempo, con los datos de las facturas. Sirve para elegir dónde comprar.' },
+  { c: 'Ventas y clientes', p: 'ventasCajaVista', acc: () => { VC.tab = 'res'; ventasCajaVista(); }, sel: 'main', t: '📊 Ventas Take a Food · Resumen', x: 'Las ventas del local por período (**Hoy, 7 días, 30 días, 3 meses**).\n\nLa pestaña **Resumen** muestra las **ventas por día**, por **medio de pago** y **lo más vendido**.' },
+  { c: 'Ventas y clientes', p: 'ventasCajaVista', acc: () => { VC.tab = 'rent'; ventasCajaVista(); }, sel: 'main', t: '📊 Ventas Take a Food · Rentabilidad', x: 'La pestaña **Rentabilidad** muestra por cada plato: cantidad vendida, **venta, costo de ingredientes, margen** (sin IVA) y **food cost**.\n\nLos platos con food cost **sobre 35 %** salen en rojo: revisa su precio o su gramaje.' },
+  { c: 'Ventas y clientes', p: 'ventasCajaVista', acc: () => { VC.tab = 'carta'; ventasCajaVista(); }, sel: 'main', t: '📊 Ventas Take a Food · Carta y gramajes', x: 'La pestaña **Carta y gramajes** tiene cada plato con su **precio, costo y margen**. Toca uno para editarlo o **+ Plato** para crear otro.\n\nEn el editor pones el **gramaje por porción** de cada ingrediente (en g, ml, láminas o unidades): la app lo pasa sola a la unidad de bodega. Hay una **plantilla de fajita** estándar por tamaño. **📥 Carta desde Fudo** trae la carta del sistema de caja.' },
+  { c: 'Ventas y clientes', p: 'ventasCajaVista', acc: () => { VC.tab = 'cajas'; ventasCajaVista(); }, sel: 'main', t: '📊 Ventas Take a Food · Cajas y arqueos', x: 'La pestaña **Cajas y arqueos** guarda cada **apertura y cierre de caja**, quién la hizo y si hubo **diferencias** en el efectivo.' },
+  { c: 'Ventas y clientes', p: 'resultadoVista', sel: 'main', t: '💹 Resultado del mes', x: 'El **estado de resultado** del mes: ingresos, costo de la mercadería, gastos (sueldos, arriendo, gas, etc.) y la **utilidad**. Compara con los meses anteriores.' },
+
+  // ── Mi cuenta ──
+  { c: 'Mi cuenta', p: 'perfil', sel: 'main', t: '👤 Mi perfil', x: 'Tus datos, **tus cursos y documentos**, y **tus últimos registros**.\n\nEn Seguridad puedes **cambiar tu PIN** y **cerrar sesión** (hazlo si usas un celular que no es tuyo).' },
+  { c: 'Mi cuenta', p: 'cajaVista', sel: 'main', t: '💵 Caja chica', x: 'Para los **gastos menores** con fondos por rendir.\n\n• Administración usa **+ Entregar fondo** para pasar plata a alguien.\n• Quien gasta usa **+ Registrar gasto** con el monto, el motivo y la **foto de la boleta**.\n• Administración **aprueba o rechaza** cada gasto.\n\nEl **Resumen por persona** muestra cuánto le queda por rendir a cada uno.' },
+
+  // ── Cierre ──
+  { c: 'Final', p: 'inicio', t: '🎉 ¡Terminaste el tutorial!', x: 'Ya conoces todas las pantallas de tu usuario.\n\nPuedes volver a verlo cuando quieras desde **☰ Menú › Mi cuenta › 🎓 Tutorial guiado**, o desde el botón en Inicio. Con **📑 Capítulos** puedes ver solo una sección.\n\nSi tienes dudas, en la **📚 Biblioteca** están los procedimientos paso a paso.' }
+];
+
+const TOUR = { on: false, i: 0, play: true, voz: true, timer: null, t0: 0, dur: 0, pasos: [] };
+function tourPantallasPermitidas() {
+  const u = S.usuario, P = S.perfil; let G = menuGrupos(u, S.forms || []);
+  if (P && (P.pantallas || []).length) G = G.map(g => ({ ...g, it: g.it.filter(i => i && (SIEMPRE.includes(i[3]) || String(i[3]).startsWith('form:') || P.pantallas.includes(i[3]) || (esAdmin() && ['perfilesVista', 'trabajadoresVista'].includes(i[3])))) }));
+  const k = new Set(['inicio']); G.forEach(g => g.it.filter(Boolean).forEach(i => i[3] && k.add(i[3]))); return k;
+}
+function tourArmar() {
+  const ok = tourPantallasPermitidas();
+  return TOUR_PASOS.filter(s => { const p = typeof s.p === 'function' ? s.p() : s.p; return String(p).startsWith('formulario:') ? ok.has('form:' + p.split(':')[1]) : ok.has(p) && typeof window[p] === 'function'; });
+}
+const tourTxt = x => h(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+const tourPlano = x => String(x).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}☀-➿️←-⇿•›→]/gu, ' ').replace(/\s+/g, ' ').trim();
+function tutorial(desde) {
+  TOUR.pasos = tourArmar(); if (!TOUR.pasos.length) return toast('No hay pantallas para mostrar');
+  const g = ls.get('tour_pos', 0);
+  if (desde == null && g > 0 && g < TOUR.pasos.length - 1) {
+    return modal(`<h3>🎓 Tutorial guiado</h3><p>Quedaste en el paso <b>${g + 1} de ${TOUR.pasos.length}</b>: ${h(TOUR.pasos[g].t)}.</p>
+      <div class="row" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal();tutorial(0)">Empezar de nuevo</button><button class="btn" onclick="cerrarModal();tutorial(${g})">▶ Seguir donde quedé</button></div>`);
+  }
+  cerrarModal(); TOUR.on = true; TOUR.i = Math.max(0, Math.min(desde || 0, TOUR.pasos.length - 1)); TOUR.play = true;
+  TOUR.voz = ls.get('tour_voz', true);
+  let el = $('#tour'); if (!el) { el = document.createElement('div'); el.id = 'tour'; document.body.appendChild(el); }
+  document.body.classList.add('en-tour'); tourIr(TOUR.i);
+}
+function tourCaps() {
+  const caps = [...new Set(TOUR.pasos.map(s => s.c))];
+  modal(`<h3>📑 Capítulos</h3><div class="card lista">${caps.map(c => { const k = TOUR.pasos.findIndex(s => s.c === c), n = TOUR.pasos.filter(s => s.c === c).length;
+    return `<div class="it" onclick="cerrarModal();tourIr(${k})"><div class="c"><b>${h(c)}</b><small>${n} paso${n > 1 ? 's' : ''}${TOUR.pasos[TOUR.i].c === c ? ' · estás aquí' : ''}</small></div><span class="chev">›</span></div>`; }).join('')}</div>
+    <button class="btn gris full" style="margin-top:10px" onclick="cerrarModal();if(TOUR.play)tourTimer()">Cerrar</button>`);
+  tourPararTimer(); try { speechSynthesis.cancel(); } catch (e) { }
+}
+function tourFoco(sel) {
+  $$('.tour-foco').forEach(e => e.classList.remove('tour-foco')); $$('.barra').forEach(b => b.style.bottom = '');
+  if (!sel) return; const e = $(sel) || $('main'); if (!e) return;
+  e.classList.add('tour-foco'); if (sel === '.barra') { const c = $('#tour .tour-card'); e.style.bottom = ((c ? c.offsetHeight : 260) + 14) + 'px'; } if (sel !== '.nav' && sel !== 'header') try { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { }
+}
+async function tourIr(i) {
+  if (!TOUR.on) return; tourPararTimer(); try { speechSynthesis.cancel(); } catch (e) { }
+  i = Math.max(0, Math.min(i, TOUR.pasos.length - 1)); const ant = TOUR.pasos[TOUR.i], s = TOUR.pasos[i]; TOUR.i = i; ls.set('tour_pos', i);
+  document.body.classList.remove('navab'); cerrarModal();
+  const p = typeof s.p === 'function' ? s.p() : s.p, cambia = i === 0 || !ant || (typeof ant.p === 'function' ? ant.p() : ant.p) !== p || s.acc;
+  tourPintar(true);
+  if (cambia) {
+    try {
+      if (p === 'inicio') { pila = []; await inicio(); }
+      else if (String(p).startsWith('formulario:')) await ir(formulario, p.split(':')[1]);
+      else if (!s.acc || !ant || (typeof ant.p === 'function' ? ant.p() : ant.p) !== p) await ir(window[p], ...(p === 'salida' ? [''] : []));
+    } catch (e) { }
+    await new Promise(r => setTimeout(r, 500));
+    if (s.acc) { try { await s.acc(); } catch (e) { } await new Promise(r => setTimeout(r, 400)); }
+  }
+  if (!TOUR.on || TOUR.i !== i) return;
+  tourFoco(s.sel); tourPintar(false); tourHablar(s);
+  TOUR.dur = Math.max(9000, tourPlano(s.x).split(' ').length * 420); TOUR.t0 = Date.now(); TOUR.resto = TOUR.dur;
+  if (TOUR.play) tourTimer();
+}
+function tourPintar(cargando) {
+  const s = TOUR.pasos[TOUR.i], n = TOUR.pasos.length, el = $('#tour'); if (!el) return;
+  el.innerHTML = `<div class="tour-card">
+    <div class="tour-cap">${h(s.c)} · paso ${TOUR.i + 1} de ${n}</div>
+    <div class="tour-pg"><i style="width:${((TOUR.i + 1) / n * 100).toFixed(1)}%"></i></div>
+    <h4>${h(s.t)}</h4><div class="tour-x">${cargando ? '<span class="muted">Abriendo la pantalla…</span>' : tourTxt(s.x)}</div>
+    <div class="tour-tm"><i id="tour_tm"></i></div>
+    <div class="tour-ctl">
+      <button onclick="tourIr(TOUR.i-1)" ${TOUR.i ? '' : 'disabled'} title="Anterior">◀</button>
+      <button class="pp" onclick="tourPlayPausa()" title="Pausa / seguir">${TOUR.play ? '❚❚' : '▶'}</button>
+      <button onclick="tourSiguiente()" title="Siguiente">${TOUR.i < n - 1 ? '▶▶' : '✓'}</button>
+      <button onclick="tourVoz()" title="Voz">${TOUR.voz ? '🔊' : '🔇'}</button>
+      <button onclick="tourCaps()" title="Capítulos">📑</button>
+      <button onclick="tourSalir()" title="Salir">✕</button>
+    </div>
+    ${!TOUR.play && !cargando ? `<button class="btn full tour-seguir" onclick="tourPlayPausa()">▶ Seguir el tutorial</button>` : ''}
+  </div>`;
+}
+function tourTimer() {
+  tourPararTimer(); TOUR.t0 = Date.now() - (TOUR.dur - (TOUR.resto || TOUR.dur));
+  TOUR.timer = setInterval(() => {
+    const p = Math.min(1, (Date.now() - TOUR.t0) / TOUR.dur), b = $('#tour_tm'); if (b) b.style.width = (p * 100) + '%';
+    TOUR.resto = TOUR.dur * (1 - p);
+    if (p >= 1 && !(TOUR.voz && window.speechSynthesis && speechSynthesis.speaking)) tourSiguiente();
+  }, 150);
+}
+function tourPararTimer() { if (TOUR.timer) clearInterval(TOUR.timer); TOUR.timer = null; }
+function tourSiguiente() { if (TOUR.i >= TOUR.pasos.length - 1) return tourFin(); TOUR.resto = 0; tourIr(TOUR.i + 1); }
+function tourPlayPausa() {
+  TOUR.play = !TOUR.play;
+  if (TOUR.play) { try { speechSynthesis.resume(); } catch (e) { } tourTimer(); } else { tourPararTimer(); try { speechSynthesis.pause(); } catch (e) { } }
+  tourPintar(false); const b = $('#tour_tm'); if (b) b.style.width = ((1 - (TOUR.resto || TOUR.dur) / TOUR.dur) * 100) + '%';
+}
+function tourVoz() { TOUR.voz = !TOUR.voz; ls.set('tour_voz', TOUR.voz); if (!TOUR.voz) try { speechSynthesis.cancel(); } catch (e) { } else tourHablar(TOUR.pasos[TOUR.i]); tourPintar(false); }
+function tourHablar(s) {
+  if (!TOUR.voz || !window.speechSynthesis) return;
+  try {
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(tourPlano(s.t + '. ' + s.x));
+    const vs = speechSynthesis.getVoices(), v = vs.find(x => /es[-_]CL/i.test(x.lang)) || vs.find(x => /es[-_](419|MX|US|AR)/i.test(x.lang)) || vs.find(x => /^es/i.test(x.lang));
+    if (v) u.voice = v; u.lang = v ? v.lang : 'es-CL'; u.rate = 1.03;
+    if (!TOUR.play) return; speechSynthesis.speak(u);
+  } catch (e) { }
+}
+function tourSalir() {
+  TOUR.on = false; tourPararTimer(); try { speechSynthesis.cancel(); } catch (e) { }
+  tourFoco(null); document.body.classList.remove('en-tour', 'navab'); const el = $('#tour'); if (el) el.remove();
+  if (TOUR.i < TOUR.pasos.length - 1) toast('Tutorial en pausa: la próxima vez puedes seguir desde el paso ' + (TOUR.i + 1));
+}
+function tourFin() { ls.set('tour_pos', 0); ls.set('tour_visto', true); TOUR.i = TOUR.pasos.length - 1; tourSalir(); pila = []; inicio(); toast('🎉 Tutorial terminado'); }
+
 if (S && S.token) { pila = []; inicio(); vaciarCola(); } else login();
+
 </script>
 </body>
 </html>
