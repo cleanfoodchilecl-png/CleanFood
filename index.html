@@ -208,16 +208,33 @@ body.navab .navfondo{display:block;position:fixed;inset:0;background:rgba(20,38,
 
 /* tutorial guiado */
 #tour{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:10px;pointer-events:none}
-.tour-card{pointer-events:auto;width:100%;max-width:560px;background:#10331c;color:#fff;border-radius:20px;padding:14px 16px 12px;box-shadow:0 10px 40px rgba(0,0,0,.45);animation:entra .25s}
-.tour-card h4{margin:6px 0 6px;font-size:18px;color:#f2c14e}.tour-cap{font-size:12px;opacity:.75;text-transform:uppercase;letter-spacing:.04em}
-.tour-x{font-size:14.5px;line-height:1.45;max-height:34vh;overflow-y:auto}.tour-x b{color:#c8e67a}
-.tour-pg,.tour-tm{height:4px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden;margin-top:6px}.tour-pg i,.tour-tm i{display:block;height:100%;background:#9bc21c;width:0}.tour-tm i{background:#f2c14e;transition:width .15s linear}
-.tour-ctl{display:flex;gap:6px;justify-content:space-between;margin-top:10px}.tour-ctl button{flex:1;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:17px;padding:9px 0;cursor:pointer}.tour-ctl button.pp{background:#9bc21c;color:#10331c;font-weight:700}.tour-ctl button:disabled{opacity:.35}
-.tour-seguir{margin-top:8px}
+.tour-card{pointer-events:auto;width:100%;max-width:560px;background:linear-gradient(160deg,#14401f,#0c2914);color:#fff;border-radius:22px;padding:14px 16px 12px;box-shadow:0 14px 44px rgba(0,0,0,.5),0 0 0 1px rgba(155,194,28,.25)}
+.tour-card.entra-der{animation:tEntraDer .38s cubic-bezier(.2,.9,.3,1.2)}.tour-card.entra-izq{animation:tEntraIzq .38s cubic-bezier(.2,.9,.3,1.2)}
+.tour-card.sale-izq{animation:tSaleIzq .18s ease-in forwards}.tour-card.sale-der{animation:tSaleDer .18s ease-in forwards}
+@keyframes tEntraDer{from{opacity:0;transform:translateX(60px) scale(.96)}to{opacity:1;transform:none}}@keyframes tEntraIzq{from{opacity:0;transform:translateX(-60px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tSaleIzq{to{opacity:0;transform:translateX(-50px) scale(.97)}}@keyframes tSaleDer{to{opacity:0;transform:translateX(50px) scale(.97)}}
+.tour-card h4{margin:6px 0 6px;font-size:19px;color:#f2c14e;animation:tTit .5s .1s both}@keyframes tTit{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tour-cap{display:flex;justify-content:space-between;font-size:12px;opacity:.8;text-transform:uppercase;letter-spacing:.04em}
+.tour-x{font-size:14.5px;line-height:1.45;max-height:34vh;overflow-y:auto;animation:tTit .5s .2s both}.tour-x b{color:#c8e67a}
+.tour-pg,.tour-tm{height:4px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden;margin-top:6px}.tour-pg i,.tour-tm i{display:block;height:100%;background:#9bc21c;width:0;transition:width .5s}.tour-tm i{background:#f2c14e;transition:width .15s linear}
+.tour-dots{display:flex;gap:5px;margin-top:7px}.tour-dots i{width:8px;height:8px;border-radius:5px;background:rgba(255,255,255,.22);transition:all .3s}.tour-dots i.ok{background:#9bc21c}.tour-dots i.on{width:22px;background:#f2c14e}
+.tour-ctl{display:flex;gap:5px;justify-content:space-between;margin-top:10px}.tour-ctl button{flex:1;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:16px;padding:9px 0;cursor:pointer;transition:transform .12s,background .2s}.tour-ctl button:active{transform:scale(.9)}.tour-ctl button.pp{background:#9bc21c;color:#10331c;font-weight:700}.tour-ctl button.pp.late{animation:tLate 1.2s infinite}.tour-ctl button:disabled{opacity:.35}
+@keyframes tLate{50%{box-shadow:0 0 0 7px rgba(155,194,28,.35)}}
+.tour-seguir{margin-top:8px;animation:tTit .4s both}
+.tour-carg{display:inline-flex;gap:6px;padding:8px 0}.tour-carg i{width:9px;height:9px;border-radius:5px;background:#9bc21c;animation:tCarg 1s infinite}.tour-carg i:nth-child(2){animation-delay:.15s}.tour-carg i:nth-child(3){animation-delay:.3s}@keyframes tCarg{50%{transform:translateY(-7px);opacity:.5}}
 body.en-tour main{padding-bottom:50vh}
-.tour-foco{outline:4px solid #9bc21c!important;outline-offset:3px;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,30,15,.35)!important;position:relative;z-index:25}
+main.tour-entra{animation:tMain .45s ease-out}@keyframes tMain{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.tour-foco{outline:4px solid #9bc21c!important;outline-offset:3px;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,30,15,.38)!important;position:relative;z-index:25;animation:tFoco 1.6s ease-in-out infinite}
+@keyframes tFoco{50%{outline-color:#f2c14e;outline-offset:7px}}
 body.en-tour.navab .nav{z-index:59}
+body.en-tour .modal{z-index:65}
 .tour-aviso{cursor:pointer;background:#eef7e0;border-color:#9bc21c}
+.tour-portada{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(20,64,31,.96),rgba(6,22,11,.97));animation:tFade .3s both;color:#fff;text-align:center}
+.tour-portada.fuera{animation:tFadeOut .4s forwards}@keyframes tFade{from{opacity:0}}@keyframes tFadeOut{to{opacity:0;transform:scale(1.06)}}
+.tp-in{animation:tZoom .6s cubic-bezier(.2,.9,.3,1.3) both}.tp-in small{display:block;opacity:.75;letter-spacing:.08em;text-transform:uppercase;font-size:13px}.tp-in b{display:block;font-size:30px;color:#f2c14e;margin-top:4px}
+.tp-ico{font-size:64px;animation:tRebota .9s .2s both}@keyframes tZoom{from{opacity:0;transform:scale(.7)}}@keyframes tRebota{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.tp-dots{display:flex;gap:6px;justify-content:center;margin-top:14px}.tp-dots i{width:9px;height:9px;border-radius:5px;background:rgba(255,255,255,.25)}.tp-dots i.ok{background:#9bc21c}.tp-dots i.on{background:#f2c14e;width:24px}
+.tour-confeti{position:fixed;inset:0;z-index:80;pointer-events:none}
 </style>
 </head>
 <body>
@@ -3891,7 +3908,7 @@ const TOUR_PASOS = [
   { c: 'Final', p: 'inicio', t: '🎉 ¡Terminaste el tutorial!', x: 'Ya conoces todas las pantallas de tu usuario.\n\nPuedes volver a verlo cuando quieras desde **☰ Menú › Mi cuenta › 🎓 Tutorial guiado**, o desde el botón en Inicio. Con **📑 Capítulos** puedes ver solo una sección.\n\nSi tienes dudas, en la **📚 Biblioteca** están los procedimientos paso a paso.' }
 ];
 
-const TOUR = { on: false, i: 0, play: true, voz: true, timer: null, t0: 0, dur: 0, pasos: [] };
+const TOUR = { on: false, i: 0, play: true, voz: true, timer: null, t0: 0, dur: 0, pasos: [], hablando: false, audio: null, cacheAudio: {} };
 function tourPantallasPermitidas() {
   const u = S.usuario, P = S.perfil; let G = menuGrupos(u, S.forms || []);
   if (P && (P.pantallas || []).length) G = G.map(g => ({ ...g, it: g.it.filter(i => i && (SIEMPRE.includes(i[3]) || String(i[3]).startsWith('form:') || P.pantallas.includes(i[3]) || (esAdmin() && ['perfilesVista', 'trabajadoresVista'].includes(i[3])))) }));
@@ -3902,7 +3919,60 @@ function tourArmar() {
   return TOUR_PASOS.filter(s => { const p = typeof s.p === 'function' ? s.p() : s.p; return String(p).startsWith('formulario:') ? ok.has('form:' + p.split(':')[1]) : ok.has(p) && typeof window[p] === 'function'; });
 }
 const tourTxt = x => h(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
-const tourPlano = x => String(x).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}☀-➿️←-⇿•›→]/gu, ' ').replace(/\s+/g, ' ').trim();
+const tourPlano = x => String(x).replace(/\*\*/g, '').replace(/\bPIN\b/g, 'pin').replace(/\bXML\b/g, 'equis eme ele').replace(/\bSOAP\b/g, 'soap').replace(/\bPAE\b/g, 'pae').replace(/\bRUT\b/g, 'rut').replace(/°C/g, ' grados').replace(/(\d)\s*%/g, '$1 por ciento').replace(/−/g, 'menos ').replace(/→|›/g, ', ').replace(/•/g, '. ').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\u2190-\u21FF]/gu, ' ').replace(/\s+/g, ' ').trim();
+
+/* ── Voz ── */
+const VOZ_PREF = [/catalina.*(natural|online)/i, /lorenzo.*(natural|online)/i, /(natural|neural|online)/i, /google.*espa/i, /paulina|m[oó]nica|sabina|dalia|elvira|helena|francisca|isidora|valentina/i, /premium|enhanced|mejorad/i];
+function tourVoces() { try { return speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)); } catch (e) { return []; } }
+function tourMejorVoz() {
+  const vs = tourVoces(), elegida = ls.get('tour_voz_nom', ''); if (!vs.length) return null;
+  if (elegida) { const v = vs.find(x => x.name === elegida); if (v) return v; }
+  const puntaje = v => { let p = 0; VOZ_PREF.forEach((re, k) => { if (re.test(v.name)) p += 60 - k * 8; }); if (/es[-_]CL/i.test(v.lang)) p += 25; else if (/es[-_](419|MX|US|AR|CO)/i.test(v.lang)) p += 12; if (!v.localService) p += 6; return p; };
+  return vs.slice().sort((a, b) => puntaje(b) - puntaje(a))[0];
+}
+try { speechSynthesis.onvoiceschanged = () => { }; speechSynthesis.getVoices(); } catch (e) { }
+function tourCallar() { try { speechSynthesis.cancel(); } catch (e) { } if (TOUR.audio) { try { TOUR.audio.pause(); } catch (e) { } TOUR.audio = null; } TOUR.hablando = false; }
+async function tourAudioPro(txt) {
+  if (!S.vozPro || ls.get('tour_vozpro_off', false)) return null;
+  if (TOUR.cacheAudio[txt]) return TOUR.cacheAudio[txt];
+  const pr = api('tts', { txt, voz: ls.get('tour_voz_pro', '') }, { mudo: true }).then(r => r && r.a ? 'data:audio/mpeg;base64,' + r.a : null).catch(() => null);
+  TOUR.cacheAudio[txt] = pr; return pr;
+}
+async function tourHablar(s) {
+  tourCallar(); if (!TOUR.voz || !TOUR.play) return;
+  const txt = tourPlano(s.t + '. ' + s.x), i = TOUR.i;
+  TOUR.hablando = true;
+  const src = await tourAudioPro(txt);
+  if (TOUR.i !== i || !TOUR.on) return;
+  if (src) {
+    const a = new Audio(src); TOUR.audio = a; a.onended = () => { TOUR.hablando = false; }; a.onerror = () => { TOUR.hablando = false; };
+    try { await a.play(); } catch (e) { TOUR.hablando = false; }
+    const sig = TOUR.pasos[i + 1]; if (sig) tourAudioPro(tourPlano(sig.t + '. ' + sig.x)); // deja lista la siguiente
+    return;
+  }
+  if (!window.speechSynthesis) { TOUR.hablando = false; return; }
+  const v = tourMejorVoz(), frases = txt.match(/[^.!?:]+[.!?:]*/g) || [txt];
+  frases.forEach((f, k) => {
+    const u = new SpeechSynthesisUtterance(f.trim()); if (v) u.voice = v; u.lang = v ? v.lang : 'es-CL';
+    u.rate = Number(ls.get('tour_vel', 1)); u.pitch = 1.08; u.volume = 1;
+    if (k === frases.length - 1) { u.onend = () => { if (TOUR.i === i) TOUR.hablando = false; }; u.onerror = u.onend; }
+    speechSynthesis.speak(u);
+  });
+}
+function tourAjustes() {
+  tourPararTimer(); tourCallar(); TOUR.play = false; tourPintar(false, true);
+  const vs = tourVoces(), act = (tourMejorVoz() || {}).name || '', vel = Number(ls.get('tour_vel', 1));
+  modal(`<h3>🔊 Voz del tutorial</h3>
+    ${S.vozPro ? `<label style="display:flex;gap:8px;margin:6px 0 10px"><input type="checkbox" id="tv_pro" style="width:auto" ${ls.get('tour_vozpro_off', false) ? '' : 'checked'}> Usar la <b>voz profesional</b> (Google)</label>` : `<p class="muted" style="font-size:13px;margin-top:0">Se usa la voz de este aparato. Elige la que suene mejor: las que dicen <b>Natural</b>, <b>Neural</b> o <b>Google</b> son las más naturales.</p>`}
+    <label class="l">Voz de este aparato</label><select id="tv_voz">${vs.length ? vs.map(v => `<option ${v.name === act ? 'selected' : ''} value="${h(v.name)}">${h(v.name)} (${h(v.lang)})</option>`).join('') : '<option value="">Este aparato no tiene voces en español</option>'}</select>
+    <label class="l">Velocidad</label><select id="tv_vel">${[[0.9, 'Más lenta'], [1, 'Normal'], [1.12, 'Más rápida'], [1.25, 'Rápida']].map(([x, t]) => `<option value="${x}" ${x === vel ? 'selected' : ''}>${t}</option>`).join('')}</select>
+    <div class="row" style="margin-top:14px"><button class="btn gris" onclick="tourProbarVoz()">▶ Probar</button><button class="btn" onclick="tourGuardarVoz()">Listo</button></div>`);
+}
+function tourLeerAjustes() { ls.set('tour_voz_nom', ($('#tv_voz') || {}).value || ''); ls.set('tour_vel', Number(($('#tv_vel') || {}).value || 1)); if ($('#tv_pro')) ls.set('tour_vozpro_off', !$('#tv_pro').checked); }
+function tourProbarVoz() { tourLeerAjustes(); const v = TOUR.voz, p = TOUR.play; TOUR.voz = true; TOUR.play = true; tourHablar({ t: 'Hola', x: 'Así suena la voz del tutorial de Clean Food.' }); TOUR.voz = v; TOUR.play = p; }
+function tourGuardarVoz() { tourLeerAjustes(); TOUR.voz = true; ls.set('tour_voz', true); cerrarModal(); TOUR.play = false; tourPlayPausa(); }
+
+/* ── Reproductor ── */
 function tutorial(desde) {
   TOUR.pasos = tourArmar(); if (!TOUR.pasos.length) return toast('No hay pantallas para mostrar');
   const g = ls.get('tour_pos', 0);
@@ -3910,55 +3980,73 @@ function tutorial(desde) {
     return modal(`<h3>🎓 Tutorial guiado</h3><p>Quedaste en el paso <b>${g + 1} de ${TOUR.pasos.length}</b>: ${h(TOUR.pasos[g].t)}.</p>
       <div class="row" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal();tutorial(0)">Empezar de nuevo</button><button class="btn" onclick="cerrarModal();tutorial(${g})">▶ Seguir donde quedé</button></div>`);
   }
-  cerrarModal(); TOUR.on = true; TOUR.i = Math.max(0, Math.min(desde || 0, TOUR.pasos.length - 1)); TOUR.play = true;
+  cerrarModal(); TOUR.on = true; TOUR.i = Math.max(0, Math.min(desde || 0, TOUR.pasos.length - 1)); TOUR.play = true; TOUR.capAnt = null;
   TOUR.voz = ls.get('tour_voz', true);
   let el = $('#tour'); if (!el) { el = document.createElement('div'); el.id = 'tour'; document.body.appendChild(el); }
   document.body.classList.add('en-tour'); tourIr(TOUR.i);
 }
 function tourCaps() {
   const caps = [...new Set(TOUR.pasos.map(s => s.c))];
+  tourPararTimer(); tourCallar(); TOUR.play = false; tourPintar(false, true);
   modal(`<h3>📑 Capítulos</h3><div class="card lista">${caps.map(c => { const k = TOUR.pasos.findIndex(s => s.c === c), n = TOUR.pasos.filter(s => s.c === c).length;
-    return `<div class="it" onclick="cerrarModal();tourIr(${k})"><div class="c"><b>${h(c)}</b><small>${n} paso${n > 1 ? 's' : ''}${TOUR.pasos[TOUR.i].c === c ? ' · estás aquí' : ''}</small></div><span class="chev">›</span></div>`; }).join('')}</div>
-    <button class="btn gris full" style="margin-top:10px" onclick="cerrarModal();if(TOUR.play)tourTimer()">Cerrar</button>`);
-  tourPararTimer(); try { speechSynthesis.cancel(); } catch (e) { }
+    return `<div class="it" onclick="cerrarModal();TOUR.capAnt=null;TOUR.play=true;tourIr(${k})"><div class="c"><b>${h(c)}</b><small>${n} paso${n > 1 ? 's' : ''}${TOUR.pasos[TOUR.i].c === c ? ' · estás aquí' : ''}</small></div><span class="chev">›</span></div>`; }).join('')}</div>
+    <button class="btn gris full" style="margin-top:10px" onclick="cerrarModal();tourPlayPausa()">▶ Seguir</button>`);
 }
 function tourFoco(sel) {
   $$('.tour-foco').forEach(e => e.classList.remove('tour-foco')); $$('.barra').forEach(b => b.style.bottom = '');
   if (!sel) return; const e = $(sel) || $('main'); if (!e) return;
-  e.classList.add('tour-foco'); if (sel === '.barra') { const c = $('#tour .tour-card'); e.style.bottom = ((c ? c.offsetHeight : 260) + 14) + 'px'; } if (sel !== '.nav' && sel !== 'header') try { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { }
+  e.classList.add('tour-foco'); if (sel === '.barra') { const c = $('#tour .tour-card'); e.style.bottom = ((c ? c.offsetHeight : 260) + 14) + 'px'; }
+  if (sel !== '.nav' && sel !== 'header') try { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { }
+}
+const CAP_ICO = { 'Bienvenida': '👋', 'Bodega y stock': '📦', 'Encargos y agenda': '📅', 'Cocina y servicio': '👩‍🍳', 'Inocuidad y prevención': '🛡️', 'Administración': '📊', 'Ventas y clientes': '💹', 'Mi cuenta': '👤', 'Final': '🎉' };
+function tourPortada(c) {
+  return new Promise(ok => {
+    const caps = [...new Set(TOUR.pasos.map(s => s.c))], k = caps.indexOf(c);
+    const d = document.createElement('div'); d.className = 'tour-portada';
+    d.innerHTML = `<div class="tp-in"><div class="tp-ico">${CAP_ICO[c] || '📘'}</div><small>Capítulo ${k + 1} de ${caps.length}</small><b>${h(c)}</b><div class="tp-dots">${caps.map((x, j) => `<i class="${j < k ? 'ok' : j === k ? 'on' : ''}"></i>`).join('')}</div></div>`;
+    document.body.appendChild(d);
+    if (TOUR.voz && TOUR.play && window.speechSynthesis && !S.vozPro) { try { const u = new SpeechSynthesisUtterance(tourPlano(c)); const v = tourMejorVoz(); if (v) u.voice = v; u.lang = v ? v.lang : 'es-CL'; u.pitch = 1.1; speechSynthesis.speak(u); } catch (e) { } }
+    setTimeout(() => d.classList.add('fuera'), 1500); setTimeout(() => { d.remove(); ok(); }, 1900);
+  });
 }
 async function tourIr(i) {
-  if (!TOUR.on) return; tourPararTimer(); try { speechSynthesis.cancel(); } catch (e) { }
-  i = Math.max(0, Math.min(i, TOUR.pasos.length - 1)); const ant = TOUR.pasos[TOUR.i], s = TOUR.pasos[i]; TOUR.i = i; ls.set('tour_pos', i);
+  if (!TOUR.on) return; tourPararTimer(); tourCallar();
+  i = Math.max(0, Math.min(i, TOUR.pasos.length - 1)); const ant = TOUR.pasos[TOUR.i], s = TOUR.pasos[i], adelante = i >= TOUR.i; TOUR.i = i; ls.set('tour_pos', i);
   document.body.classList.remove('navab'); cerrarModal();
-  const p = typeof s.p === 'function' ? s.p() : s.p, cambia = i === 0 || !ant || (typeof ant.p === 'function' ? ant.p() : ant.p) !== p || s.acc;
-  tourPintar(true);
+  const pOf = x => x ? (typeof x.p === 'function' ? x.p() : x.p) : null, p = pOf(s), cambia = i === 0 || !ant || pOf(ant) !== p || s.acc;
+  const card = $('#tour .tour-card'); if (card) { card.classList.add(adelante ? 'sale-izq' : 'sale-der'); await new Promise(r => setTimeout(r, 180)); }
+  if (TOUR.capAnt !== s.c) { TOUR.capAnt = s.c; tourPintar(true); await tourPortada(s.c); if (!TOUR.on || TOUR.i !== i) return; }
+  else tourPintar(true, adelante);
   if (cambia) {
     try {
       if (p === 'inicio') { pila = []; await inicio(); }
       else if (String(p).startsWith('formulario:')) await ir(formulario, p.split(':')[1]);
-      else if (!s.acc || !ant || (typeof ant.p === 'function' ? ant.p() : ant.p) !== p) await ir(window[p], ...(p === 'salida' ? [''] : []));
+      else if (!s.acc || pOf(ant) !== p) await ir(window[p], ...(p === 'salida' ? [''] : []));
     } catch (e) { }
-    await new Promise(r => setTimeout(r, 500));
-    if (s.acc) { try { await s.acc(); } catch (e) { } await new Promise(r => setTimeout(r, 400)); }
+    const m = $('main'); if (m) { m.classList.remove('tour-entra'); void m.offsetWidth; m.classList.add('tour-entra'); }
+    await new Promise(r => setTimeout(r, 450));
+    if (s.acc) { try { await s.acc(); } catch (e) { } await new Promise(r => setTimeout(r, 350)); }
   }
   if (!TOUR.on || TOUR.i !== i) return;
-  tourFoco(s.sel); tourPintar(false); tourHablar(s);
-  TOUR.dur = Math.max(9000, tourPlano(s.x).split(' ').length * 420); TOUR.t0 = Date.now(); TOUR.resto = TOUR.dur;
+  tourFoco(s.sel); tourPintar(false, adelante); tourHablar(s);
+  TOUR.dur = Math.max(8000, tourPlano(s.x).split(' ').length * 400 / Number(ls.get('tour_vel', 1))); TOUR.resto = TOUR.dur;
   if (TOUR.play) tourTimer();
 }
-function tourPintar(cargando) {
+function tourPintar(cargando, adelante = true) {
   const s = TOUR.pasos[TOUR.i], n = TOUR.pasos.length, el = $('#tour'); if (!el) return;
-  el.innerHTML = `<div class="tour-card">
-    <div class="tour-cap">${h(s.c)} · paso ${TOUR.i + 1} de ${n}</div>
+  const enCap = TOUR.pasos.filter(x => x.c === s.c), kc = enCap.indexOf(s);
+  el.innerHTML = `<div class="tour-card ${cargando ? '' : (adelante ? 'entra-der' : 'entra-izq')}">
+    <div class="tour-cap"><span>${CAP_ICO[s.c] || '📘'} ${h(s.c)}</span><span>${TOUR.i + 1} / ${n}</span></div>
     <div class="tour-pg"><i style="width:${((TOUR.i + 1) / n * 100).toFixed(1)}%"></i></div>
-    <h4>${h(s.t)}</h4><div class="tour-x">${cargando ? '<span class="muted">Abriendo la pantalla…</span>' : tourTxt(s.x)}</div>
+    <div class="tour-dots">${enCap.map((x, j) => `<i class="${j < kc ? 'ok' : j === kc ? 'on' : ''}"></i>`).join('')}</div>
+    <h4>${h(s.t)}</h4><div class="tour-x">${cargando ? '<span class="tour-carg"><i></i><i></i><i></i></span>' : tourTxt(s.x)}</div>
     <div class="tour-tm"><i id="tour_tm"></i></div>
     <div class="tour-ctl">
       <button onclick="tourIr(TOUR.i-1)" ${TOUR.i ? '' : 'disabled'} title="Anterior">◀</button>
-      <button class="pp" onclick="tourPlayPausa()" title="Pausa / seguir">${TOUR.play ? '❚❚' : '▶'}</button>
+      <button class="pp ${TOUR.play ? '' : 'late'}" onclick="tourPlayPausa()" title="Pausa / seguir">${TOUR.play ? '❚❚' : '▶'}</button>
       <button onclick="tourSiguiente()" title="Siguiente">${TOUR.i < n - 1 ? '▶▶' : '✓'}</button>
-      <button onclick="tourVoz()" title="Voz">${TOUR.voz ? '🔊' : '🔇'}</button>
+      <button onclick="tourVoz()" oncontextmenu="event.preventDefault();tourAjustes()" title="Voz">${TOUR.voz ? '🔊' : '🔇'}</button>
+      <button onclick="tourAjustes()" title="Elegir voz y velocidad">⚙️</button>
       <button onclick="tourCaps()" title="Capítulos">📑</button>
       <button onclick="tourSalir()" title="Salir">✕</button>
     </div>
@@ -3970,32 +4058,30 @@ function tourTimer() {
   TOUR.timer = setInterval(() => {
     const p = Math.min(1, (Date.now() - TOUR.t0) / TOUR.dur), b = $('#tour_tm'); if (b) b.style.width = (p * 100) + '%';
     TOUR.resto = TOUR.dur * (1 - p);
-    if (p >= 1 && !(TOUR.voz && window.speechSynthesis && speechSynthesis.speaking)) tourSiguiente();
+    if (p >= 1 && !(TOUR.voz && TOUR.hablando)) { tourPararTimer(); setTimeout(tourSiguiente, 700); }
   }, 150);
 }
 function tourPararTimer() { if (TOUR.timer) clearInterval(TOUR.timer); TOUR.timer = null; }
-function tourSiguiente() { if (TOUR.i >= TOUR.pasos.length - 1) return tourFin(); TOUR.resto = 0; tourIr(TOUR.i + 1); }
+function tourSiguiente() { if (!TOUR.on) return; if (TOUR.i >= TOUR.pasos.length - 1) return tourFin(); TOUR.resto = 0; tourIr(TOUR.i + 1); }
 function tourPlayPausa() {
   TOUR.play = !TOUR.play;
-  if (TOUR.play) { try { speechSynthesis.resume(); } catch (e) { } tourTimer(); } else { tourPararTimer(); try { speechSynthesis.pause(); } catch (e) { } }
-  tourPintar(false); const b = $('#tour_tm'); if (b) b.style.width = ((1 - (TOUR.resto || TOUR.dur) / TOUR.dur) * 100) + '%';
+  if (TOUR.play) { if (TOUR.audio) TOUR.audio.play().catch(() => { }); else try { speechSynthesis.resume(); if (!speechSynthesis.speaking) tourHablar(TOUR.pasos[TOUR.i]); } catch (e) { } tourTimer(); }
+  else { tourPararTimer(); if (TOUR.audio) TOUR.audio.pause(); try { speechSynthesis.pause(); } catch (e) { } }
+  tourPintar(false, true); const c = $('#tour .tour-card'); if (c) c.classList.remove('entra-der');
+  const b = $('#tour_tm'); if (b) b.style.width = ((1 - (TOUR.resto || TOUR.dur) / TOUR.dur) * 100) + '%';
 }
-function tourVoz() { TOUR.voz = !TOUR.voz; ls.set('tour_voz', TOUR.voz); if (!TOUR.voz) try { speechSynthesis.cancel(); } catch (e) { } else tourHablar(TOUR.pasos[TOUR.i]); tourPintar(false); }
-function tourHablar(s) {
-  if (!TOUR.voz || !window.speechSynthesis) return;
-  try {
-    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(tourPlano(s.t + '. ' + s.x));
-    const vs = speechSynthesis.getVoices(), v = vs.find(x => /es[-_]CL/i.test(x.lang)) || vs.find(x => /es[-_](419|MX|US|AR)/i.test(x.lang)) || vs.find(x => /^es/i.test(x.lang));
-    if (v) u.voice = v; u.lang = v ? v.lang : 'es-CL'; u.rate = 1.03;
-    if (!TOUR.play) return; speechSynthesis.speak(u);
-  } catch (e) { }
-}
+function tourVoz() { TOUR.voz = !TOUR.voz; ls.set('tour_voz', TOUR.voz); if (!TOUR.voz) tourCallar(); else tourHablar(TOUR.pasos[TOUR.i]); tourPintar(false, true); const c = $('#tour .tour-card'); if (c) c.classList.remove('entra-der'); }
 function tourSalir() {
-  TOUR.on = false; tourPararTimer(); try { speechSynthesis.cancel(); } catch (e) { }
-  tourFoco(null); document.body.classList.remove('en-tour', 'navab'); const el = $('#tour'); if (el) el.remove();
+  TOUR.on = false; tourPararTimer(); tourCallar();
+  tourFoco(null); document.body.classList.remove('en-tour', 'navab'); const el = $('#tour'); if (el) el.remove(); $$('.tour-portada').forEach(x => x.remove());
   if (TOUR.i < TOUR.pasos.length - 1) toast('Tutorial en pausa: la próxima vez puedes seguir desde el paso ' + (TOUR.i + 1));
 }
-function tourFin() { ls.set('tour_pos', 0); ls.set('tour_visto', true); TOUR.i = TOUR.pasos.length - 1; tourSalir(); pila = []; inicio(); toast('🎉 Tutorial terminado'); }
+function tourConfeti() {
+  const c = document.createElement('canvas'); c.className = 'tour-confeti'; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  const x = c.getContext('2d'), cols = ['#9bc21c', '#f2c14e', '#e8414f', '#3fa7ff', '#ffffff'], P = Array.from({ length: 140 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, r: 4 + Math.random() * 5, a: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let t = 0; (function f() { x.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); }); if (++t < 200) requestAnimationFrame(f); else c.remove(); })();
+}
+function tourFin() { ls.set('tour_pos', 0); ls.set('tour_visto', true); TOUR.i = TOUR.pasos.length - 1; tourSalir(); pila = []; inicio(); tourConfeti(); toast('🎉 Tutorial terminado'); }
 
 if (S && S.token) { pila = []; inicio(); vaciarCola(); } else login();
 
